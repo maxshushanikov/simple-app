@@ -4,12 +4,12 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import org.simpleapp.data.mapper.toDomain
-import org.simpleapp.data.source.AppCatalogLocalDataSource
+import org.simpleapp.data.source.AppCatalogDataSource
 import org.simpleapp.domain.model.AppInfo
 import org.simpleapp.domain.repository.AppCatalogRepository
 
 class AppCatalogRepositoryImpl(
-    private val dataSource: AppCatalogLocalDataSource
+    private val dataSource: AppCatalogDataSource
 ) : AppCatalogRepository {
     private val cachedApps: List<AppInfo> by lazy {
         dataSource.getApps().map { it.toDomain() }

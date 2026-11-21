@@ -11,3 +11,11 @@ fun AppDto.toDomain(): AppInfo = AppInfo(
     category = category,
     icon = AppIcon.valueOf(iconKey)
 )
+
+fun AppInfo.toDto(): AppDto = AppDto(
+    id = id,
+    name = name,
+    description = description,
+    category = category,
+    iconKey = icon.name
+)

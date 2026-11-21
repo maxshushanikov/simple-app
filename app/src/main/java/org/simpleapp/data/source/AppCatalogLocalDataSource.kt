@@ -3,8 +3,8 @@ package org.simpleapp.data.source
 import kotlinx.coroutines.delay
 import org.simpleapp.data.model.AppDto
 
-class AppCatalogLocalDataSource {
-    fun getApps(): List<AppDto> = listOf(
+class AppCatalogLocalDataSource : AppCatalogDataSource {
+    override fun getApps(): List<AppDto> = listOf(
         AppDto(
             id = "vk",
             name = "VK",
@@ -92,7 +92,7 @@ class AppCatalogLocalDataSource {
     )
 
     /** Эмуляция сетевого запроса рейтинга приложения. */
-    suspend fun getRating(id: String): Float {
+    override suspend fun getRating(id: String): Float {
         delay(RATING_DELAY_MS)
         return (30..50).random() / 10f
     }

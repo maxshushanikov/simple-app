@@ -11,18 +11,23 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.simpleapp.domain.repository.AppCatalogRepository
+import org.simpleapp.domain.usecase.GetAppByIdUseCase
+import org.simpleapp.domain.usecase.GetShowcaseAppsUseCase
 
 class AppDetailsViewModel(
     appId: String,
     repository: AppCatalogRepository
 ) : ViewModel() {
 
+    private val getAppById = GetAppByIdUseCase(repository)
+    private val getShowcaseApps = GetShowcaseAppsUseCase(repository)
+
     private val _state = MutableStateFlow<AppDetailsState>(
-        repository.getAppById(appId)
+        getAppById(appId)
             ?.let { app ->
                 AppDetailsState.Content(
                     app = app,
-                    showcaseApps = repository.getShowcaseApps()
+                    showcaseApps = getShowcaseApps()
                 )
             }
             ?: AppDetailsState.NotFound

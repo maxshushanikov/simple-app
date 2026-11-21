@@ -15,11 +15,16 @@ import kotlinx.coroutines.launch
 import org.simpleapp.AppContainer
 import org.simpleapp.R
 import org.simpleapp.domain.repository.AppCatalogRepository
+import org.simpleapp.domain.usecase.GetAppsUseCase
+import org.simpleapp.domain.usecase.LoadRatingsUseCase
 import kotlin.system.measureTimeMillis
 
 class AppCatalogViewModel(
-    private val repository: AppCatalogRepository = AppContainer.appCatalogRepository
+    repository: AppCatalogRepository = AppContainer.appCatalogRepository
 ) : ViewModel() {
+
+    private val getApps = GetAppsUseCase(repository)
+    private val loadRatings = LoadRatingsUseCase(repository)
 
     private val _uiState = MutableStateFlow(AppCatalogUiState())
     val uiState: StateFlow<AppCatalogUiState> = _uiState.asStateFlow()
@@ -34,7 +39,7 @@ class AppCatalogViewModel(
     }
 
     private fun loadApps() {
-        _uiState.update { it.copy(apps = repository.getApps()) }
+        _uiState.update { it.copy(apps = getApps()) }
     }
 
     fun onToolbarClick() {
@@ -51,10 +56,7 @@ class AppCatalogViewModel(
 
             var ratings: Map<String, Float> = emptyMap()
             val elapsedMs = measureTimeMillis {
-                ratings = when (mode) {
-                    RatingsLoadMode.SEQUENTIAL -> repository.loadRatingsSequentially(ids)
-                    RatingsLoadMode.PARALLEL -> repository.loadRatingsInParallel(ids)
-                }
+                ratings = loadRatings(ids, parallel = mode == RatingsLoadMode.PARALLEL)
             }
             Log.d(TAG, "Ratings for ${ids.size} apps, $mode: $elapsedMs ms")
 
