@@ -2,4 +2,4 @@
 <resources>
 
     <style name="Theme.Simpleapp" parent="android:Theme.Material.Light.NoActionBar" />
-</resources>
+</resources>

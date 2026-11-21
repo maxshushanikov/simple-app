@@ -7,4 +7,13 @@
     <string name="install">Установить</string>
     <string name="toolbar_snackbar_message">Каталог приложений · нажмите ещё раз</string>
 
+    <string name="install_cancel">Отменить</string>
+    <string name="install_installed">Установлено</string>
+    <string name="install_progress">Установка… %1$d%%</string>
+    <string name="ratings_sequential">Последовательно</string>
+    <string name="ratings_parallel">Параллельно</string>
+    <string name="ratings_loading">Загружаем рейтинги…</string>
+    <string name="ratings_time_sequential">Последовательно: %1$d мс</string>
+    <string name="ratings_time_parallel">Параллельно: %1$d мс</string>
+    <string name="rating_value">%1$.1f</string>
 </resources>

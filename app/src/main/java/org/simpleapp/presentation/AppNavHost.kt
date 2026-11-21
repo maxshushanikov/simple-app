@@ -2,6 +2,7 @@ package org.simpleapp.presentation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -11,6 +12,7 @@ import androidx.navigation.navArgument
 import org.simpleapp.AppContainer
 import org.simpleapp.domain.repository.AppCatalogRepository
 import org.simpleapp.presentation.appdetails.AppDetailsScreen
+import org.simpleapp.presentation.appdetails.AppDetailsViewModel
 
 object Routes {
     const val CATALOG = "catalog"
@@ -45,11 +47,13 @@ fun AppNavHost(
             )
         ) { backStackEntry ->
             val appId = backStackEntry.arguments?.getString("appId") ?: return@composable
-            val app = repository.getAppById(appId) ?: return@composable
+            val viewModel: AppDetailsViewModel = viewModel(
+                key = appId,
+                factory = AppDetailsViewModel.factory(appId, repository)
+            )
 
             AppDetailsScreen(
-                app = app,
-                showcaseApps = repository.getShowcaseApps(),
+                viewModel = viewModel,
                 onBackClick = { navController.popBackStack() },
                 onShowcaseAppClick = {
                     navController.navigate(Routes.CATALOG) {

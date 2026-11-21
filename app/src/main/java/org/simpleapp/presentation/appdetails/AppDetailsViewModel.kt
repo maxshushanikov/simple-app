@@ -1,0 +1,91 @@
+package org.simpleapp.presentation.appdetails
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.simpleapp.domain.repository.AppCatalogRepository
+
+class AppDetailsViewModel(
+    appId: String,
+    repository: AppCatalogRepository
+) : ViewModel() {
+
+    private val _state = MutableStateFlow<AppDetailsState>(
+        repository.getAppById(appId)
+            ?.let { app ->
+                AppDetailsState.Content(
+                    app = app,
+                    showcaseApps = repository.getShowcaseApps()
+                )
+            }
+            ?: AppDetailsState.NotFound
+    )
+    val state: StateFlow<AppDetailsState> = _state.asStateFlow()
+
+    private var installJob: Job? = null
+
+    fun onInstallClick() {
+        val current = _state.value
+        if (current !is AppDetailsState.Content) return
+
+        when (current.installState) {
+            is InstallState.Installing -> cancelInstall()
+            InstallState.Installed -> Unit
+            InstallState.NotInstalled -> {
+                installJob = viewModelScope.launch { emulateInstall() }
+            }
+        }
+    }
+
+    private fun cancelInstall() {
+        installJob?.cancel()
+        installJob = null
+        setInstallState(InstallState.NotInstalled)
+    }
+
+    private suspend fun emulateInstall() {
+        // Сразу показываем «Отменить», не дожидаясь первого шага.
+        setInstallState(InstallState.Installing(0))
+        for (progress in PROGRESS_STEP..MAX_PROGRESS step PROGRESS_STEP) {
+            delay(STEP_DELAY_MS)
+            setInstallState(InstallState.Installing(progress))
+        }
+        setInstallState(InstallState.Installed)
+    }
+
+    private fun setInstallState(installState: InstallState) {
+        _state.update { state ->
+            if (state is AppDetailsState.Content) {
+                state.copy(installState = installState)
+            } else {
+                state
+            }
+        }
+    }
+
+    companion object {
+        private const val PROGRESS_STEP = 5
+        private const val MAX_PROGRESS = 100
+        private const val STEP_DELAY_MS = 150L
+
+        fun factory(
+            appId: String,
+            repository: AppCatalogRepository
+        ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(AppDetailsViewModel::class.java)) {
+                    return AppDetailsViewModel(appId, repository) as T
+                }
+                throw IllegalArgumentException("Unknown ViewModel class: $modelClass")
+            }
+        }
+    }
+}

@@ -52,4 +52,4 @@ fun SimpleappTheme(
         typography = Typography,
         content = content
     )
-}
+}

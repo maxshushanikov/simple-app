@@ -18,8 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,21 +37,46 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.simpleapp.R
 import org.simpleapp.domain.model.AppInfo
 import org.simpleapp.presentation.resources.backgroundColorResource
 import org.simpleapp.presentation.resources.drawableResource
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppDetailsScreen(
-    app: AppInfo,
-    showcaseApps: List<AppInfo>,
+    viewModel: AppDetailsViewModel,
     onBackClick: () -> Unit,
     onShowcaseAppClick: (AppInfo) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    when (val current = state) {
+        is AppDetailsState.Content -> AppDetailsContent(
+            content = current,
+            onBackClick = onBackClick,
+            onInstallClick = viewModel::onInstallClick,
+            onShowcaseAppClick = onShowcaseAppClick,
+            modifier = modifier
+        )
+
+        AppDetailsState.NotFound -> Unit
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppDetailsContent(
+    content: AppDetailsState.Content,
+    onBackClick: () -> Unit,
+    onInstallClick: () -> Unit,
+    onShowcaseAppClick: (AppInfo) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val app = content.app
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = colorResource(R.color.app_background),
@@ -89,23 +113,18 @@ fun AppDetailsScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Button(
-                onClick = { /* no-op for homework */ },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.catalog_content_horizontal_padding)),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colorResource(R.color.app_accent)
-                ),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Text(text = stringResource(R.string.install))
-            }
+            InstallButton(
+                installState = content.installState,
+                onClick = onInstallClick,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.catalog_content_horizontal_padding)
+                )
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
 
             ShowcaseBlock(
-                apps = showcaseApps,
+                apps = content.showcaseApps,
                 onAppClick = onShowcaseAppClick,
                 modifier = Modifier.padding(bottom = 24.dp)
             )

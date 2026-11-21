@@ -1,5 +1,6 @@
 package org.simpleapp.data.source
 
+import kotlinx.coroutines.delay
 import org.simpleapp.data.model.AppDto
 
 class AppCatalogLocalDataSource {
@@ -66,6 +67,37 @@ class AppCatalogLocalDataSource {
             description = "Музыка, подкасты и плейлисты VK",
             category = "Музыка",
             iconKey = "MUSIC"
+        ),
+        AppDto(
+            id = "bank",
+            name = "Мой банк",
+            description = "Карты, переводы и накопления",
+            category = "Финансы",
+            iconKey = "SBER"
+        ),
+        AppDto(
+            id = "player",
+            name = "Видеоплеер",
+            description = "Смотрите видео в любом формате",
+            category = "Развлечения",
+            iconKey = "KINOPOISK"
+        ),
+        AppDto(
+            id = "notes",
+            name = "Заметки",
+            description = "Быстрые записи и списки дел",
+            category = "Полезное",
+            iconKey = "CALENDAR"
         )
     )
+
+    /** Эмуляция сетевого запроса рейтинга приложения. */
+    suspend fun getRating(id: String): Float {
+        delay(RATING_DELAY_MS)
+        return (30..50).random() / 10f
+    }
+
+    private companion object {
+        const val RATING_DELAY_MS = 1500L
+    }
 }

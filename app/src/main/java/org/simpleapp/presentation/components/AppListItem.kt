@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +31,7 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import org.simpleapp.R
 import org.simpleapp.domain.model.AppInfo
 import org.simpleapp.presentation.resources.backgroundColorResource
@@ -37,6 +41,7 @@ import org.simpleapp.presentation.resources.drawableResource
 fun AppListItem(
     app: AppInfo,
     onClick: (() -> Unit)? = null,
+    rating: Float? = null,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -84,11 +89,28 @@ fun AppListItem(
                 )
             )
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = app.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = colorResource(R.color.app_text_primary)
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = app.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colorResource(R.color.app_text_primary),
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (rating != null) {
+                        Icon(
+                            imageVector = Icons.Filled.Star,
+                            contentDescription = null,
+                            tint = colorResource(R.color.app_rating_star),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(2.dp))
+                        Text(
+                            text = stringResource(R.string.rating_value, rating),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colorResource(R.color.app_text_secondary)
+                        )
+                    }
+                }
                 Spacer(
                     modifier = Modifier.height(
                         dimensionResource(R.dimen.app_name_description_spacing)

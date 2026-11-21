@@ -43,4 +43,4 @@ val Typography = Typography(
         fontSize = 12.sp,
         lineHeight = 16.sp
     )
-)
+)
