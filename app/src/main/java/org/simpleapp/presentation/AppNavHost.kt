@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import org.simpleapp.AppContainer
 import org.simpleapp.domain.repository.AppCatalogRepository
+import org.simpleapp.domain.repository.AppDetailsRepository
 import org.simpleapp.presentation.appdetails.AppDetailsScreen
 import org.simpleapp.presentation.appdetails.AppDetailsViewModel
 
@@ -25,7 +26,8 @@ object Routes {
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    repository: AppCatalogRepository = AppContainer.appCatalogRepository
+    repository: AppCatalogRepository = AppContainer.appCatalogRepository,
+    appDetailsRepository: AppDetailsRepository = AppContainer.appDetailsRepository
 ) {
     NavHost(
         navController = navController,
@@ -49,7 +51,7 @@ fun AppNavHost(
             val appId = backStackEntry.arguments?.getString("appId") ?: return@composable
             val viewModel: AppDetailsViewModel = viewModel(
                 key = appId,
-                factory = AppDetailsViewModel.factory(appId, repository)
+                factory = AppDetailsViewModel.factory(appId, repository, appDetailsRepository)
             )
 
             AppDetailsScreen(

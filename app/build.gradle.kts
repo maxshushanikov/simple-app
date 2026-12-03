@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -48,6 +49,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)     // новое
     implementation(libs.androidx.lifecycle.viewmodel.compose)   // новое
     implementation(libs.androidx.navigation.compose)            // новое
+    implementation(libs.androidx.room.runtime)                  // новое
+    implementation(libs.androidx.room.ktx)                      // новое
+    ksp(libs.androidx.room.compiler)                            // новое
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))

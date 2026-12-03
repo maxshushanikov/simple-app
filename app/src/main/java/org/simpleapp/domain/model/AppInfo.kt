@@ -5,5 +5,6 @@ data class AppInfo(
     val name: String,
     val description: String,
     val category: String,
-    val icon: AppIcon
+    val icon: AppIcon,
+    val isInWishlist: Boolean = false
 )

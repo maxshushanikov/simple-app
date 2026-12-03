@@ -7,6 +7,10 @@
     <string name="install">Установить</string>
     <string name="toolbar_snackbar_message">Каталог приложений · нажмите ещё раз</string>
 
+    <string name="wishlist_add">Добавить в избранное</string>
+    <string name="wishlist_remove">Убрать из избранного</string>
+    <string name="app_details_error">Не удалось загрузить данные приложения</string>
+
     <string name="install_cancel">Отменить</string>
     <string name="install_installed">Установлено</string>
     <string name="install_progress">Установка… %1$d%%</string>

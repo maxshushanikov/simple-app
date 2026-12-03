@@ -18,6 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -58,9 +60,12 @@ fun AppDetailsScreen(
             content = current,
             onBackClick = onBackClick,
             onInstallClick = viewModel::onInstallClick,
+            onWishlistClick = viewModel::toggleWishlist,
             onShowcaseAppClick = onShowcaseAppClick,
             modifier = modifier
         )
+
+        AppDetailsState.Error -> AppDetailsError(modifier = modifier)
 
         AppDetailsState.NotFound -> Unit
     }
@@ -72,6 +77,7 @@ private fun AppDetailsContent(
     content: AppDetailsState.Content,
     onBackClick: () -> Unit,
     onInstallClick: () -> Unit,
+    onWishlistClick: () -> Unit,
     onShowcaseAppClick: (AppInfo) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -93,6 +99,25 @@ private fun AppDetailsContent(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
+                            tint = colorResource(R.color.app_on_accent)
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onWishlistClick) {
+                        Icon(
+                            imageVector = if (content.isInWishlist) {
+                                Icons.Filled.Favorite
+                            } else {
+                                Icons.Filled.FavoriteBorder
+                            },
+                            contentDescription = stringResource(
+                                if (content.isInWishlist) {
+                                    R.string.wishlist_remove
+                                } else {
+                                    R.string.wishlist_add
+                                }
+                            ),
                             tint = colorResource(R.color.app_on_accent)
                         )
                     }
@@ -129,6 +154,22 @@ private fun AppDetailsContent(
                 modifier = Modifier.padding(bottom = 24.dp)
             )
         }
+    }
+}
+
+@Composable
+private fun AppDetailsError(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(colorResource(R.color.app_background)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = stringResource(R.string.app_details_error),
+            style = MaterialTheme.typography.bodyLarge,
+            color = colorResource(R.color.app_text_secondary)
+        )
     }
 }
 
