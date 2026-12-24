@@ -5,5 +5,6 @@ data class AppDto(
     val name: String,
     val description: String,
     val category: String,
-    val iconKey: String
+    val iconKey: String,
+    val screenshots: List<String> = emptyList()
 )

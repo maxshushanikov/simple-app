@@ -9,7 +9,8 @@ fun AppDto.toDomain(): AppInfo = AppInfo(
     name = name,
     description = description,
     category = category,
-    icon = AppIcon.valueOf(iconKey)
+    icon = AppIcon.valueOf(iconKey),
+    screenshots = screenshots
 )
 
 fun AppInfo.toDto(): AppDto = AppDto(
@@ -17,5 +18,6 @@ fun AppInfo.toDto(): AppDto = AppDto(
     name = name,
     description = description,
     category = category,
-    iconKey = icon.name
+    iconKey = icon.name,
+    screenshots = screenshots
 )

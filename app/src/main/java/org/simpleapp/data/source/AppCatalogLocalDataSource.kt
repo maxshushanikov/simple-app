@@ -10,21 +10,24 @@ class AppCatalogLocalDataSource : AppCatalogDataSource {
             name = "VK",
             description = "Общайтесь с друзьями и делитесь моментами",
             category = "Общение",
-            iconKey = "VK"
+            iconKey = "VK",
+            screenshots = listOf("screenshots/vk_1.png", "screenshots/vk_2.png", "screenshots/vk_3.png", "screenshots/vk_4.png")
         ),
         AppDto(
             id = "music",
             name = "Яндекс Музыка",
             description = "Музыка и подкасты для любого настроения",
             category = "Музыка",
-            iconKey = "MUSIC"
+            iconKey = "MUSIC",
+            screenshots = listOf("screenshots/music_1.png", "screenshots/music_2.png", "screenshots/music_3.png")
         ),
         AppDto(
             id = "telegram",
             name = "Telegram",
             description = "Быстрые и безопасные сообщения",
             category = "Общение",
-            iconKey = "TELEGRAM"
+            iconKey = "TELEGRAM",
+            screenshots = listOf("screenshots/telegram_1.png")
         ),
         AppDto(
             id = "kinopoisk",

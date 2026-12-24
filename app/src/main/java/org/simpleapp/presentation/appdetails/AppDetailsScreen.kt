@@ -148,6 +148,10 @@ private fun AppDetailsContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
+            ScreenshotGallery(screenshots = app.screenshots)
+
+            Spacer(modifier = Modifier.height(24.dp))
+
             ShowcaseBlock(
                 apps = content.showcaseApps,
                 onAppClick = onShowcaseAppClick,

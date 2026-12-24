@@ -21,7 +21,8 @@ class AppDetailsRepositoryImpl(
         appDetailsDao.getAppDetails(id)
             .onStart { ensureSaved(id) }
             .filterNotNull()
-            .map { it.toDomain() }
+            // В Room снимки не хранятся — берём их из каталога.
+            .map { it.toDomain().copy(screenshots = catalogRepository.getAppById(id)?.screenshots.orEmpty()) }
 
     override suspend fun toggleWishlist(id: String) {
         ensureSaved(id)
